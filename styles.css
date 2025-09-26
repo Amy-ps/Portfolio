@@ -1,0 +1,508 @@
+/* 基本重置样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #a770ef 0%, #cf8bf3 50%, #fdb99b 100%);
+    background-attachment: fixed;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 头部样式 */
+header {
+    background: linear-gradient(135deg, #7b38d8 0%, #8e2de2 50%, #4a00e0 100%);
+    color: #fff;
+    position: relative;
+}
+
+nav {
+    padding: 20px 0;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+}
+
+nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h1 {
+    font-size: 1.8rem;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #4CAF50;
+}
+
+/* 英雄区域样式 */
+.hero {
+    padding: 100px 0;
+    text-align: center;
+    background: linear-gradient(rgba(147, 112, 219, 0.5), rgba(147, 112, 219, 0.5)), url('images/hero-bg.jpg') center/cover no-repeat;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: #fff;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #45a049;
+}
+
+/* 关于我区域样式 */
+#about {
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 动态背景效果 */
+#about::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        -45deg,
+        rgba(147, 112, 219, 0.2),
+        rgba(218, 112, 214, 0.2),
+        rgba(255, 105, 180, 0.2),
+        rgba(138, 43, 226, 0.2)
+    );
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    z-index: -1;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+#about h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 3rem;
+}
+
+.about-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.about-image {
+    flex: 1;
+    min-width: 300px;
+    margin-right: 40px;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 50%;
+    max-width: 230px;
+}
+
+.about-text {
+    flex: 2;
+    min-width: 300px;
+}
+
+.about-text p {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+/* 项目展示区域样式 */
+#projects {
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 项目展示动态背景效果 */
+#projects::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        rgba(76, 175, 80, 0.2),
+        rgba(0, 188, 212, 0.2),
+        rgba(33, 150, 243, 0.2),
+        rgba(156, 39, 176, 0.2)
+    );
+    background-size: 400% 400%;
+    animation: gradientBGProjects 20s ease infinite;
+    z-index: -1;
+}
+
+/* 项目展示专用动画 */
+@keyframes gradientBGProjects {
+    0% {
+        background-position: 0% 0%;
+    }
+    50% {
+        background-position: 100% 100%;
+    }
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+#projects h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2.5rem;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.project-card {
+    background: linear-gradient(135deg, #0a0a16 0%, #1a1a3a 100%);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(66, 153, 225, 0.3), 0 5px 15px rgba(0, 0, 0, 0.5);
+    transition: all 0.4s ease;
+    border: 1px solid rgba(66, 153, 225, 0.3);
+    position: relative;
+}
+
+/* 科幻风格边框效果 */
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #00FFFF, #4B0082, #8A2BE2, #00FFFF);
+    z-index: -1;
+    border-radius: 14px;
+    animation: glowing 10s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.project-card:hover::before {
+    opacity: 1;
+}
+
+/* 边框发光动画 */
+@keyframes glowing {
+    0% {
+        background-position: 0 0;
+    }
+    50% {
+        background-position: 400% 0;
+    }
+    100% {
+        background-position: 0 0;
+    }
+}
+
+.project-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 0 35px rgba(66, 153, 225, 0.5), 0 5px 20px rgba(0, 0, 0, 0.7);
+}
+
+.project-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    filter: brightness(0.8) contrast(1.2);
+    transition: filter 0.3s ease;
+}
+
+.project-card:hover img {
+    filter: brightness(1) contrast(1.3);
+}
+
+.project-card h3 {
+    padding: 20px;
+    font-size: 1.5rem;
+    color: #4299e1;
+    text-shadow: 0 0 10px rgba(66, 153, 225, 0.5);
+    letter-spacing: 1px;
+}
+
+.project-card p {
+    padding: 0 20px 20px;
+    color: #a0aec0;
+    font-family: 'Courier New', monospace;
+}
+
+.project-card .btn {
+    margin: 0 20px 20px;
+    background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+    border: none;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 14px rgba(66, 153, 225, 0.4);
+    transition: all 0.3s ease;
+}
+
+.project-card .btn:hover {
+    background: linear-gradient(135deg, #3182ce 0%, #2c5282 100%);
+    box-shadow: 0 6px 20px rgba(66, 153, 225, 0.6);
+    transform: translateY(-2px);
+}
+
+/* 技能区域样式 */
+#skills {
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+#skills::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(-45deg, rgba(3, 169, 244, 0.2), rgba(0, 188, 212, 0.2), rgba(0, 150, 136, 0.2), rgba(76, 175, 80, 0.2));
+    background-size: 400% 400%;
+    animation: gradientBGSkills 20s ease infinite;
+    transform: rotate(-45deg);
+    z-index: -1;
+}
+
+#skills h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2.5rem;
+}
+
+.skills-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.skill {
+    margin-bottom: 30px;
+}
+
+.skill h3 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.skill-bar {
+    width: 100%;
+    height: 20px;
+    background-color: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.skill-level {
+    height: 100%;
+    background-color: #4CAF50;
+    border-radius: 10px;
+    transition: width 1s ease;
+}
+
+/* 联系方式区域样式 */
+#contact {
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+#contact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(135deg, rgba(255, 152, 0, 0.2), rgba(255, 87, 34, 0.2), rgba(233, 30, 99, 0.2), rgba(255, 105, 180, 0.2));
+    background-size: 400% 400%;
+    animation: gradientBGContact 25s ease infinite;
+    z-index: -1;
+}
+
+#contact h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2.5rem;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto 50px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.form-group textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+.contact-info {
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.contact-info p {
+    margin-bottom: 10px;
+}
+
+/* 页脚样式 */
+footer {
+    background: linear-gradient(135deg, #7b38d8 0%, #8e2de2 50%, #4a00e0 100%);
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+}
+
+/* 技能版块动态背景动画 */
+@keyframes gradientBGSkills {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* 联系方式版块动态背景动画 */
+@keyframes gradientBGContact {
+    0% {
+        background-position: 0% 0%;
+    }
+    25% {
+        background-position: 100% 0%;
+    }
+    50% {
+        background-position: 100% 100%;
+    }
+    75% {
+        background-position: 0% 100%;
+    }
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    nav .container {
+        flex-direction: column;
+    }
+    
+    nav ul {
+        margin-top: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    nav ul li {
+        margin: 10px;
+    }
+    
+    .hero h2 {
+        font-size: 2rem;
+    }
+    
+    .about-content {
+        flex-direction: column;
+    }
+    
+    .about-image {
+        margin-right: 0;
+        margin-bottom: 30px;
+    }
+    
+    .project-card {
+        margin-bottom: 20px;
+    }
+}
